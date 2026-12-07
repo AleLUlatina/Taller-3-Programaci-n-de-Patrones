@@ -28,6 +28,9 @@ public class GestorReservas
     public string CrearReserva(int clienteId, int salaId, DateTime fecha, int horaInicio, int horas,
                                bool conCatering, bool conProyector, string formatoComprobante)
     {
+        const decimal DescuentoOchoHoras = 0.15m;
+        const decimal DescuentoCuatroHoras = 0.10m;
+
         // ---- validaciones ----
         Cliente cliente = null;
         for (int i = 0; i < Clientes.Count; i++)
@@ -66,7 +69,7 @@ public class GestorReservas
 
         if (horas >= 8)
         {
-            subtotal = subtotal - (subtotal * 0.15m);
+            subtotal = subtotal - (subtotal * DescuentoOchoHoras);
             if (cliente.Tipo == "CORPORATIVO")
             {
                 subtotal = subtotal - (subtotal * 0.12m);
@@ -93,7 +96,7 @@ public class GestorReservas
         {
             if (horas >= 4)
             {
-                subtotal = subtotal - (subtotal * 0.10m);
+                subtotal = subtotal - (subtotal * DescuentoCuatroHoras);
                 if (cliente.Tipo == "CORPORATIVO")
                 {
                     subtotal = subtotal - (subtotal * 0.12m);
