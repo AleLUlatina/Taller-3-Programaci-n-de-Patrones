@@ -1,0 +1,7 @@
+COMPROBANTE DE RESERVA #5
+Cliente: Hotel La Colina
+Sala: Sala Pequena
+Fecha: 25/12/2027 de 11:00 por 2 horas
+Subtotal: 36960,00
+Impuesto: 4804,80
+TOTAL: 41764,80
