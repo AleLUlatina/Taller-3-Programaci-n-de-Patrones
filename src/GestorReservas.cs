@@ -73,13 +73,13 @@ public class GestorReservas
 
         if (horas >= 8)
         {
-            subtotal = subtotal - (subtotal * DescuentoOchoHoras);
+            subtotal = AplicarDescuento(subtotal, DescuentoOchoHoras);
             if (cliente.Tipo == "CORPORATIVO")
             {
-                subtotal = subtotal - (subtotal * DescuentoCorporativo);
+                subtotal = AplicarDescuento(subtotal, DescuentoCorporativo);
                 if (sala.Capacidad >= 100)
                 {
-                    subtotal = subtotal - (subtotal * DescuentoSalaGrande);
+                    subtotal = AplicarDescuento(subtotal, DescuentoSalaGrande);
                 }
             }
             else
@@ -90,7 +90,7 @@ public class GestorReservas
                     {
                         if (sala.Capacidad <= 30)
                         {
-                            subtotal = subtotal - (subtotal * DescuentoEstudiantil);
+                            subtotal = AplicarDescuento(subtotal, DescuentoEstudiantil);
                         }
                     }
                 }
@@ -100,10 +100,10 @@ public class GestorReservas
         {
             if (horas >= 4)
             {
-                subtotal = subtotal - (subtotal * DescuentoCuatroHoras);
+                subtotal = AplicarDescuento(subtotal, DescuentoCuatroHoras);
                 if (cliente.Tipo == "CORPORATIVO")
                 {
-                    subtotal = subtotal - (subtotal * DescuentoCorporativo);
+                    subtotal = AplicarDescuento(subtotal, DescuentoCorporativo);
                 }
                 else
                 {
@@ -113,7 +113,7 @@ public class GestorReservas
                         {
                             if (sala.Capacidad <= 30)
                             {
-                                subtotal = subtotal - (subtotal * DescuentoEstudiantil);
+                                subtotal = AplicarDescuento(subtotal, DescuentoEstudiantil);
                             }
                         }
                     }
@@ -123,7 +123,7 @@ public class GestorReservas
             {
                 if (cliente.Tipo == "CORPORATIVO")
                 {
-                    subtotal = subtotal - (subtotal * DescuentoCorporativo);
+                    subtotal = AplicarDescuento(subtotal, DescuentoCorporativo);
                 }
             }
         }
@@ -233,6 +233,11 @@ public class GestorReservas
         File.WriteAllText(Path.Combine(archivoComprobantes, "reserva-" + reserva.Id + extension), comprobante);
 
         return comprobante;
+    }
+
+    private decimal AplicarDescuento(decimal subtotal, decimal porcentaje)
+    {
+        return subtotal - (subtotal * porcentaje);
     }
 
     public string VistaPrevia(int clienteId, int salaId, string formatoComprobante)
