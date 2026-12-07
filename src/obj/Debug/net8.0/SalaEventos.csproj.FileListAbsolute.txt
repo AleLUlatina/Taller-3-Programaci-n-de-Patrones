@@ -1,0 +1,14 @@
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\bin\Debug\net8.0\SalaEventos.exe
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\bin\Debug\net8.0\SalaEventos.deps.json
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\bin\Debug\net8.0\SalaEventos.runtimeconfig.json
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\bin\Debug\net8.0\SalaEventos.dll
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\bin\Debug\net8.0\SalaEventos.pdb
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\SalaEventos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\SalaEventos.AssemblyInfoInputs.cache
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\SalaEventos.AssemblyInfo.cs
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\SalaEventos.csproj.CoreCompileInputs.cache
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\SalaEventos.dll
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\refint\SalaEventos.dll
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\SalaEventos.pdb
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\SalaEventos.genruntimeconfig.cache
+C:\Users\ale78\Downloads\BISOF09-SalaEventos-main-main\BISOF09-SalaEventos-main-main\src\obj\Debug\net8.0\ref\SalaEventos.dll
