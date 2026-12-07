@@ -33,6 +33,7 @@ public class GestorReservas
         const decimal DescuentoCorporativo = 0.12m;
         const decimal DescuentoSalaGrande = 0.03m;
         const decimal DescuentoEstudiantil = 0.20m;
+        const decimal Iva = 0.13m;
 
         // ---- validaciones ----
         Cliente cliente = null;
@@ -164,7 +165,7 @@ public class GestorReservas
         }
         subtotal += subtotal * recargos;
 
-        decimal impuesto = subtotal * 0.13m;
+        decimal impuesto = subtotal * Iva;
         decimal total = subtotal + impuesto;
 
         // ---- persistencia ----
