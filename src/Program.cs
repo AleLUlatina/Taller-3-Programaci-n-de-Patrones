@@ -4,7 +4,15 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        GestorReservas gestor = new GestorReservas();
+        var agenda = new AgendaDeReservas();
+        var correo = new AvisoPorCorreo();
+        var bitacora = new Bitacora();
+        var avisoAdmin = new AvisoAlAdministrador();
+        agenda.Suscribir(correo);
+        agenda.Suscribir(bitacora);
+        agenda.Suscribir(avisoAdmin);
+
+        GestorReservas gestor = new GestorReservas(agenda);
         gestor.CargarDatosIniciales();
 
         DateTime martes = ProximoDiaDeSemana(DayOfWeek.Tuesday);
@@ -36,22 +44,7 @@ public class Program
         Console.WriteLine(gestor.EnviarComprobante(1, "TEXTO"));
         Console.WriteLine();
         Console.WriteLine(gestor.CrearReserva(4, 1, new DateTime(2027, 12, 25), 11, 2, false, false, "TEXTO"));
-        
-        var ana = new DatosReserva(1, "Ana Vargas", "ana@correo.cr", "Sala Pequena", 20,
-                                new DateTime(2026, 11, 10), 9, 3, 40680.00m);
-        var hotel = new DatosReserva(2, "Hotel La Colina", "eventos@lacolina.cr", "Auditorio", 150,
-                                    new DateTime(2026, 11, 10), 13, 4, 232689.60m);
-
-        var agenda = new AgendaDeReservas();
-        var correo = new AvisoPorCorreo();
-        var bitacora = new Bitacora();
-        var avisoAdmin = new AvisoAlAdministrador();
-        agenda.Suscribir(correo);
-        agenda.Suscribir(bitacora);
-        agenda.Suscribir(avisoAdmin); 
-
-        agenda.Confirmar(ana);
-        agenda.Confirmar(hotel);
+        Console.WriteLine();
 
         foreach (var linea in correo.Enviados) Console.WriteLine(linea);
         foreach (var linea in bitacora.Lineas) Console.WriteLine(linea);
