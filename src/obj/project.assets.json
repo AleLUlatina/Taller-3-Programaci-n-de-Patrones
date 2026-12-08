@@ -8,32 +8,24 @@
     "net8.0": []
   },
   "packageFolders": {
-    "C:\\Users\\ale78\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "/Users/luisfe/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ale78\\Downloads\\BISOF09-SalaEventos-main-main\\BISOF09-SalaEventos-main-main\\src\\SalaEventos.csproj",
+      "projectUniqueName": "/Users/luisfe/Taller-3-Programaci-n-de-Patrones/Taller-3-Programaci-n-de-Patrones/src/SalaEventos.csproj",
       "projectName": "SalaEventos",
-      "projectPath": "C:\\Users\\ale78\\Downloads\\BISOF09-SalaEventos-main-main\\BISOF09-SalaEventos-main-main\\src\\SalaEventos.csproj",
-      "packagesPath": "C:\\Users\\ale78\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ale78\\Downloads\\BISOF09-SalaEventos-main-main\\BISOF09-SalaEventos-main-main\\src\\obj\\",
+      "projectPath": "/Users/luisfe/Taller-3-Programaci-n-de-Patrones/Taller-3-Programaci-n-de-Patrones/src/SalaEventos.csproj",
+      "packagesPath": "/Users/luisfe/.nuget/packages/",
+      "outputPath": "/Users/luisfe/Taller-3-Programaci-n-de-Patrones/Taller-3-Programaci-n-de-Patrones/src/obj/",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\ale78\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/Users/luisfe/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -73,19 +65,15 @@
         "downloadDependencies": [
           {
             "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[8.0.31, 8.0.31]"
+            "version": "[8.0.34, 8.0.34]"
           },
           {
-            "name": "Microsoft.NETCore.App.Host.win-x64",
-            "version": "[8.0.31, 8.0.31]"
+            "name": "Microsoft.NETCore.App.Host.osx-arm64",
+            "version": "[8.0.34, 8.0.34]"
           },
           {
             "name": "Microsoft.NETCore.App.Ref",
-            "version": "[8.0.31, 8.0.31]"
-          },
-          {
-            "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[8.0.31, 8.0.31]"
+            "version": "[8.0.34, 8.0.34]"
           }
         ],
         "frameworkReferences": {
@@ -93,7 +81,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/Users/luisfe/Library/Application Support/dotnetup/dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
