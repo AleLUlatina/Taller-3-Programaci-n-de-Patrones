@@ -28,6 +28,13 @@ public class GestorReservas
     public string CrearReserva(int clienteId, int salaId, DateTime fecha, int horaInicio, int horas,
                                bool conCatering, bool conProyector, string formatoComprobante)
     {
+        const decimal DescuentoOchoHoras = 0.15m;
+        const decimal DescuentoCuatroHoras = 0.10m;
+        const decimal DescuentoCorporativo = 0.12m;
+        const decimal DescuentoSalaGrande = 0.03m;
+        const decimal DescuentoEstudiantil = 0.20m;
+        const decimal Iva = 0.13m;
+
         // ---- validaciones ----
         Cliente cliente = null;
         for (int i = 0; i < Clientes.Count; i++)
@@ -66,26 +73,20 @@ public class GestorReservas
 
         if (horas >= 8)
         {
-            subtotal = subtotal - (subtotal * 0.15m);
+            subtotal = AplicarDescuento(subtotal, DescuentoOchoHoras);
             if (cliente.Tipo == "CORPORATIVO")
             {
-                subtotal = subtotal - (subtotal * 0.12m);
+                subtotal = AplicarDescuento(subtotal, DescuentoCorporativo);
                 if (sala.Capacidad >= 100)
                 {
-                    subtotal = subtotal - (subtotal * 0.03m);
+                    subtotal = AplicarDescuento(subtotal, DescuentoSalaGrande);
                 }
             }
             else
             {
                 if (cliente.Tipo == "ESTUDIANTIL")
                 {
-                    if (fecha.DayOfWeek != DayOfWeek.Saturday && fecha.DayOfWeek != DayOfWeek.Sunday)
-                    {
-                        if (sala.Capacidad <= 30)
-                        {
-                            subtotal = subtotal - (subtotal * 0.20m);
-                        }
-                    }
+                    subtotal = AplicaDescuentoEstudiantil(subtotal, sala, fecha, DescuentoEstudiantil);
                 }
             }
         }
@@ -93,22 +94,16 @@ public class GestorReservas
         {
             if (horas >= 4)
             {
-                subtotal = subtotal - (subtotal * 0.10m);
+                subtotal = AplicarDescuento(subtotal, DescuentoCuatroHoras);
                 if (cliente.Tipo == "CORPORATIVO")
                 {
-                    subtotal = subtotal - (subtotal * 0.12m);
+                    subtotal = AplicarDescuento(subtotal, DescuentoCorporativo);
                 }
                 else
                 {
                     if (cliente.Tipo == "ESTUDIANTIL")
                     {
-                        if (fecha.DayOfWeek != DayOfWeek.Saturday && fecha.DayOfWeek != DayOfWeek.Sunday)
-                        {
-                            if (sala.Capacidad <= 30)
-                            {
-                                subtotal = subtotal - (subtotal * 0.20m);
-                            }
-                        }
+                        subtotal = AplicaDescuentoEstudiantil(subtotal, sala, fecha, DescuentoEstudiantil);
                     }
                 }
             }
@@ -116,7 +111,7 @@ public class GestorReservas
             {
                 if (cliente.Tipo == "CORPORATIVO")
                 {
-                    subtotal = subtotal - (subtotal * 0.12m);
+                    subtotal = AplicarDescuento(subtotal, DescuentoCorporativo);
                 }
             }
         }
@@ -158,7 +153,7 @@ public class GestorReservas
         }
         subtotal += subtotal * recargos;
 
-        decimal impuesto = subtotal * 0.13m;
+        decimal impuesto = subtotal * Iva;
         decimal total = subtotal + impuesto;
 
         // ---- persistencia ----
@@ -226,6 +221,22 @@ public class GestorReservas
         File.WriteAllText(Path.Combine(archivoComprobantes, "reserva-" + reserva.Id + extension), comprobante);
 
         return comprobante;
+    }
+
+    private decimal AplicarDescuento(decimal subtotal, decimal porcentaje)
+    {
+        return subtotal - (subtotal * porcentaje);
+    }
+
+    private decimal AplicaDescuentoEstudiantil(decimal subtotal, Sala sala, DateTime fecha, decimal porcentaje)
+    {
+        if (fecha.DayOfWeek != DayOfWeek.Saturday && fecha.DayOfWeek != DayOfWeek.Sunday &&
+            sala.Capacidad <= 30)
+        {
+            return AplicarDescuento(subtotal, porcentaje);
+        }
+
+        return subtotal;
     }
 
     public string VistaPrevia(int clienteId, int salaId, string formatoComprobante)
